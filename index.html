@@ -3,215 +3,352 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Bestin Raju | Portfolio V2</title>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Poppins,sans-serif;background:#0f172a;color:#fff;line-height:1.6}
-body:before{content:'';position:fixed;inset:0;background:linear-gradient(-45deg,#0f172a,#1e293b,#312e81,#0284c7);background-size:400% 400%;animation:bg 15s ease infinite;z-index:-1}
-@keyframes bg{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
-.container{width:min(1200px,92%);margin:auto}
-nav{position:sticky;top:0;padding:14px 0;background:rgba(255,255,255,.06);backdrop-filter:blur(12px)}
-.section{padding:22px 0}
-.hero{min-height:65vh;display:flex;align-items:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:15px}
-.card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:18px;backdrop-filter:blur(10px)}
-h1{font-size:3.8rem}
-h2{margin-bottom:12px;color:#7dd3fc}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
-.stat{text-align:center}
-.badge{display:inline-block;background:#1d4ed8;padding:8px 12px;border-radius:999px;margin:4px}
-ul{padding-left:18px}
-footer{text-align:center;padding:25px}
-@media(max-width:768px){h1{font-size:2.4rem}}
-</style>
+<title>Bestin Raju — Software Engineer</title>
+<meta name="description" content="Bestin Raju: Java backend engineer at TCS on the Ericsson ENM platform, and independent builder of road-safety software including hazardperceptiontest.co.in.">
+<meta property="og:title" content="Bestin Raju — Software Engineer">
+<meta property="og:description" content="Enterprise Java backend by day. Road-safety products for learners across India by night.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bestinraju25.github.io/bestin_raju/">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' font-weight='700' fill='%23f4f1ea' text-anchor='middle'%3EBR%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<nav>
-<div class="container"><strong>Bestin Raju</strong> | Software Engineer</div>
-</nav>
+<div class="progress" aria-hidden="true"><span></span></div>
 
+<header class="nav">
+  <div class="wrap nav-in">
+    <a href="#top" class="brand"><span class="brand-mark">BR</span> Bestin Raju</a>
+    <nav aria-label="Sections">
+      <a href="#about">About</a>
+      <a href="#career">Career</a>
+      <a href="#work">Work</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact" class="nav-cta">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO ============ -->
 <section class="hero">
-<div class="container grid">
-<div>
-<h1>Bestin Raju 👨‍💻</h1>
-<p>Software Engineer • Java Backend Developer • Python Learner • AI Enthusiast</p>
-<p>4.5+ years of experience building, supporting and optimizing enterprise applications for global telecom platforms.</p>
-</div>
+  <div class="hero-grid-bg" data-speed="0.35" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy" data-speed="-0.12">
+      <p class="eyebrow"><span class="dot"></span> Software Engineer · Kerala, India</p>
+      <h1 class="display">
+        <span class="line">Bestin</span>
+        <span class="line"><em>Raju</em></span>
+      </h1>
+      <p class="lede">Java backend engineer at <strong>Tata Consultancy Services</strong> on the Ericsson ENM platform. After hours, I build road-safety software used by driving schools and learners across India.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-ink">See what I'm building</a>
+        <a href="#contact" class="btn btn-ghost">Get in touch</a>
+      </div>
+    </div>
 
-<div class="card">
-<h2>Professional Snapshot</h2>
-<p>🏢 Tata Consultancy Services</p>
-<p>📡 Ericsson ENM Platform</p>
-<p>☕ Java & Spring Ecosystem</p>
-<p>🤖 AI-Assisted Development</p>
-<p>📍 Kerala, India</p>
-</div>
-</div>
+    <div class="stage-wrap" aria-hidden="true">
+      <div class="stage" id="stage">
+        <div class="plate plate-back"></div>
+        <div class="plate plate-mid"></div>
+        <div class="mono" id="mono"></div>
+        <span class="chip" style="--x:-46%;--y:-38%;--z:140px">Java</span>
+        <span class="chip" style="--x:38%;--y:-44%;--z:80px">Spring Boot</span>
+        <span class="chip chip-accent" style="--x:44%;--y:30%;--z:170px">Supabase</span>
+        <span class="chip" style="--x:-52%;--y:34%;--z:110px">Python</span>
+        <span class="chip chip-blue" style="--x:-8%;--y:52%;--z:60px">React Native</span>
+        <span class="ring" style="--z:-60px"></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap hero-meta" data-speed="-0.05">
+    <div><span class="k">Currently</span><span class="v">TCS · Ericsson ENM</span></div>
+    <div><span class="k">Building</span><span class="v">hazardperceptiontest.co.in</span></div>
+    <div><span class="k">Learning</span><span class="v">Python &amp; AI</span></div>
+    <a href="#about" class="scroll-cue">Scroll <span>↓</span></a>
+  </div>
 </section>
 
-<div class="container">
-
-<section class="section">
-<div class="stats">
-<div class="card stat"><h2>4.5+</h2><p>Years Experience</p></div>
-<div class="card stat"><h2>20+</h2><p>Releases</p></div>
-<div class="card stat"><h2>50+</h2><p>Issues Resolved</p></div>
-<div class="card stat"><h2>10+</h2><p>Technologies</p></div>
-</div>
-
+<!-- ============ STATS ============ -->
+<section class="stats wrap" aria-label="Highlights">
+  <div class="stat r3d"><span class="num" data-count="4.5" data-suffix="+">4.5+</span><span class="lab">Years in enterprise software</span></div>
+  <div class="stat r3d"><span class="num" data-count="20" data-suffix="+">20+</span><span class="lab">Production releases</span></div>
+  <div class="stat r3d"><span class="num" data-count="50" data-suffix="+">50+</span><span class="lab">Production issues resolved</span></div>
+  <div class="stat r3d"><span class="num" data-count="4">4</span><span class="lab">Personal products in use</span></div>
 </section>
 
-
-
-<section class="section">
-<div class="grid">
-
-<div class="card">
-<h2>About Me</h2>
-<p>I am a Software Engineer working at TCS, contributing to Ericsson ENM applications. My work includes backend development, troubleshooting, production support, deployment activities, logging framework migration, and Agile delivery.</p>
-</div>
-
-<div class="card">
-<h2>Career Highlights</h2>
-<ul>
-<li>Managed critical enterprise applications.</li>
-<li>Worked on Java backend systems.</li>
-<li>Handled production incidents.</li>
-<li>Supported application modernization efforts.</li>
-<li>Experience with AI productivity tools.</li>
-</ul>
-</div>
-</div>
+<!-- ============ ABOUT ============ -->
+<section id="about" class="section">
+  <div class="ghost" data-xspeed="-0.25" aria-hidden="true">About · About · About</div>
+  <div class="wrap about">
+    <div class="section-label r3d"><span>01</span> About</div>
+    <div class="about-body">
+      <p class="big r3d">I keep large telecom systems running, and I ship small, useful products of my own.</p>
+      <div class="about-cols">
+        <p class="r3d">At TCS I work on Ericsson's ENM network-management platform: backend development in Java and Spring, production support, deployments, performance fixes and a logging-framework migration, delivered in Agile sprints.</p>
+        <p class="r3d">Outside work I design, build and run software end to end: a hazard perception platform for driving schools, a driving-school website and mobile app, an exam-practice portal and a Windows scanning tool. I use AI-assisted development daily and I'm deepening my Python skills for automation and AI.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="section">
-<div class="card">
-<h2>Python Learning Journey 🐍</h2>
-<p>
-Currently expanding my software engineering expertise by learning Python for automation,
-scripting, backend development, data processing, and AI-powered solutions.
-Regularly practicing problem-solving, OOP concepts, pattern programming,
-file handling, and real-world automation projects.
-</p>
+<!-- ============ CAREER ============ -->
+<section id="career" class="section career">
+  <div class="ghost" data-xspeed="0.25" aria-hidden="true">Career · Career · Career</div>
+  <div class="wrap">
+    <div class="section-label r3d"><span>02</span> Career</div>
+    <h2 class="h2 r3d">Where I've worked<br><em>and what I've learned</em></h2>
 
-<h3 style="margin-top:15px">Skills Acquired</h3>
-<span class="badge">Python Basics</span>
-<span class="badge">OOP</span>
-<span class="badge">Data Structures</span>
-<span class="badge">File Handling</span>
-<span class="badge">Exception Handling</span>
-<span class="badge">Pattern Programming</span>
-<span class="badge">Functions</span>
-<span class="badge">Modules</span>
-<span class="badge">Automation Scripts</span>
-<span class="badge">Problem Solving</span>
-
-<h3 style="margin-top:15px">Learning Focus</h3>
-<ul>
-<li>Python Automation & Scripting</li>
-<li>Backend Development with Flask/FastAPI</li>
-<li>Data Analysis using Pandas</li>
-<li>AI & Machine Learning Fundamentals</li>
-<li>API Development & Integration</li>
-<li>Python for DevOps and Cloud Automation</li>
-</ul>
-</div>
+    <ol class="timeline" id="timeline">
+      <li class="tl-item r3d">
+        <div class="tl-when">2021 — Present</div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <h3>Software Engineer</h3>
+            <span class="tl-org">Tata Consultancy Services</span>
+          </div>
+          <p class="tl-sub">Ericsson ENM platform · EBA &amp; EBS applications</p>
+          <ul>
+            <li>Develop and maintain Java backend services for critical enterprise telecom applications.</li>
+            <li>Handle production incidents end to end and fix performance bottlenecks under release pressure.</li>
+            <li>Contributed to the Log4j2 logging-framework migration and application modernisation work.</li>
+            <li>Own deployment activities and deliver across 20+ releases in Agile sprints.</li>
+          </ul>
+          <div class="tags"><span>Java</span><span>Spring Boot</span><span>Microservices</span><span>Log4j2</span><span>Infinispan</span><span>Linux</span><span>Jira</span></div>
+        </div>
+      </li>
+      <li class="tl-item r3d">
+        <div class="tl-when">Ongoing</div>
+        <div class="tl-card">
+          <div class="tl-head">
+            <h3>Independent Developer</h3>
+            <span class="tl-org">Personal projects</span>
+          </div>
+          <p class="tl-sub">Road-safety, education and desktop software</p>
+          <ul>
+            <li>Design, build, deploy and support four products used by driving schools and learners.</li>
+            <li>Full stack: front end, serverless APIs, Postgres databases, payments, mobile and Windows apps.</li>
+            <li>Handle SEO, multilingual content, subscriptions and customer support myself.</li>
+          </ul>
+          <div class="tags"><span>JavaScript</span><span>Supabase</span><span>Cloudflare</span><span>Razorpay</span><span>Expo</span><span>C#</span></div>
+        </div>
+      </li>
+      <li class="tl-item r3d">
+        <div class="tl-when">Education</div>
+        <div class="tl-card tl-edu">
+          <div class="edu"><span class="edu-deg">MCA</span><span>Master of Computer Applications</span></div>
+          <div class="edu"><span class="edu-deg">BCA</span><span>Bachelor of Computer Applications</span></div>
+        </div>
+      </li>
+    </ol>
+  </div>
 </section>
 
-<section class="section">
-<div class="card">
-<h2>Technology Stack</h2>
-<span class="badge">Java</span>
-<span class="badge">Spring Boot</span>
-<span class="badge">REST APIs</span>
-<span class="badge">Microservices</span>
-<span class="badge">Maven</span>
-<span class="badge">Git</span>
-<span class="badge">Docker</span>
-<span class="badge">Linux</span>
-<span class="badge">SQL</span>
-<span class="badge">Jira</span>
-<span class="badge">Log4j2</span>
-<span class="badge">Infinispan</span>
-<span class="badge">ChatGPT</span>
-<span class="badge">Gemini</span>
-<span class="badge">Amazon Q</span>
-<span class="badge">Python</span>
-<span class="badge">Flask</span>
-<span class="badge">FastAPI</span>
-<span class="badge">Pandas</span>
-</div>
+<!-- ============ WORK ============ -->
+<section id="work" class="section work">
+  <div class="ghost" data-xspeed="-0.25" aria-hidden="true">Building · Building · Building</div>
+  <div class="wrap">
+    <div class="section-label r3d"><span>03</span> Work</div>
+    <h2 class="h2 r3d">What I'm building<br><em>right now</em></h2>
+
+    <!-- Project 1 -->
+    <article class="project r3d">
+      <div class="shot" data-tilt>
+        <div class="shot-in">
+          <img src="assets/hpt-preview.jpg" alt="Hazard Perception Test: interactive video-based road-safety assessment, 10 clips, 100 marks, pass mark 60" width="1200" height="630" loading="lazy">
+        </div>
+        <span class="float f1">6 languages</span>
+        <span class="float f2">Live ●</span>
+      </div>
+      <div class="p-copy">
+        <div class="p-num">01</div>
+        <h3>Hazard Perception Test</h3>
+        <p class="p-lede">A video-based road-safety assessment platform for driving schools and learner drivers across India.</p>
+        <ul class="p-list">
+          <li>10-clip hazard test with automatic scoring, PDF reports and certificates</li>
+          <li>Learner's licence mock tests: 876 questions in English, Malayalam, Hindi, Tamil, Telugu and Kannada</li>
+          <li>"Drive Yourself", a 3D practice game built with three.js</li>
+          <li>School subscriptions with Razorpay one-time and AutoPay plans</li>
+          <li>School dashboards, leaderboards and an admin portal with push alerts</li>
+        </ul>
+        <div class="tags"><span>JavaScript</span><span>Supabase</span><span>Cloudflare Workers</span><span>R2</span><span>Razorpay</span><span>three.js</span></div>
+        <a class="p-link" href="https://www.hazardperceptiontest.co.in/" target="_blank" rel="noopener">Visit hazardperceptiontest.co.in <span>↗</span></a>
+      </div>
+    </article>
+
+    <!-- Project 2 -->
+    <article class="project flip r3d">
+      <div class="shot shot-phone" data-tilt>
+        <div class="phone">
+          <div class="ph-top"><span class="ph-logo">R</span> Raju Driving School</div>
+          <div class="ph-card ph-accent"><small>Next class</small><b>Tue · 7:00 AM</b><span>Instructor confirmed</span></div>
+          <div class="ph-row">
+            <div class="ph-card"><small>Fee balance</small><b>₹2,500</b></div>
+            <div class="ph-card"><small>LL practice</small><b>18 / 20</b></div>
+          </div>
+          <div class="ph-card ph-list">
+            <small>Book a class</small>
+            <div class="ph-slots"><i>6:00</i><i class="on">7:00</i><i>8:00</i><i>5:00</i></div>
+          </div>
+          <div class="ph-tabs"><i class="on"></i><i></i><i></i><i></i></div>
+        </div>
+        <span class="float f1">Android + iPhone</span>
+        <span class="float f2">മലയാളം / EN</span>
+      </div>
+      <div class="p-copy">
+        <div class="p-num">02</div>
+        <h3>Raju Driving School: website &amp; app</h3>
+        <p class="p-lede">One system for students, instructors and office staff, shared between the website, the admin dashboard and a mobile app.</p>
+        <ul class="p-list">
+          <li>Website with class booking, student portal and defensive-driving seminar sign-ups</li>
+          <li>Expo / React Native app for Android and iPhone, in Malayalam and English</li>
+          <li>Book classes against live instructor availability, track fees, get class reminders</li>
+          <li>Offline LL practice test with 721 English and 686 Malayalam questions</li>
+        </ul>
+        <div class="tags"><span>Expo</span><span>React Native</span><span>TypeScript</span><span>Supabase</span></div>
+        <a class="p-link" href="https://www.rajudrivingschool.com/" target="_blank" rel="noopener">Visit rajudrivingschool.com <span>↗</span></a>
+      </div>
+    </article>
+
+    <!-- Project 3 -->
+    <article class="project r3d">
+      <div class="shot shot-exam" data-tilt>
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>PDMAE Mock Examination</span></div>
+          <div class="exam">
+            <div class="exam-top"><span>Question <b>37</b> / 100</span><span class="timer">01:12:45</span></div>
+            <div class="exam-q"></div>
+            <div class="exam-q short"></div>
+            <div class="exam-opt"><b>A</b><span></span></div>
+            <div class="exam-opt on"><b>B</b><span></span></div>
+            <div class="exam-opt"><b>C</b><span></span></div>
+            <div class="exam-opt"><b>D</b><span></span></div>
+            <div class="exam-bar"><span style="width:37%"></span></div>
+          </div>
+        </div>
+        <span class="float f1">698 questions</span>
+        <span class="float f2">120 min mock</span>
+      </div>
+      <div class="p-copy">
+        <div class="p-num">03</div>
+        <h3>PDMAE Learning Portal</h3>
+        <p class="p-lede">An exam-preparation portal with self-paced practice and a full timed mock examination.</p>
+        <ul class="p-list">
+          <li>Practice mode over a 698-question bank</li>
+          <li>100-question, 120-minute mock exam that mirrors the real test</li>
+          <li>Student sign-in by mobile number, with activity and score tracking</li>
+          <li>Admin dashboard for student activity; question bank kept in SQLite and exported to JSON</li>
+        </ul>
+        <div class="tags"><span>JavaScript</span><span>SQLite</span><span>Supabase</span><span>PostgreSQL</span></div>
+      </div>
+    </article>
+
+    <!-- Project 4 -->
+    <article class="project flip r3d">
+      <div class="shot shot-scan" data-tilt>
+        <div class="win">
+          <div class="win-bar"><i></i><i></i><i></i><span>School MDS Scanner</span></div>
+          <div class="scan">
+            <div class="scan-side">
+              <span class="on">Admissions</span><span>Licences</span><span>Medical</span><span>ID proofs</span>
+            </div>
+            <div class="scan-main">
+              <div class="doc"></div><div class="doc"></div><div class="doc new"></div>
+              <div class="doc"></div><div class="doc"></div><div class="doc"></div>
+            </div>
+          </div>
+          <div class="scan-foot"><span class="live"></span> 2 phones connected over Wi-Fi</div>
+        </div>
+        <span class="float f1">Works offline</span>
+        <span class="float f2">Windows 10 / 11</span>
+      </div>
+      <div class="p-copy">
+        <div class="p-num">04</div>
+        <h3>MDS Scanner Manager</h3>
+        <p class="p-lede">A Windows document-scanning app for driving schools, shipped as a school-branded installer.</p>
+        <ul class="p-list">
+          <li>One-click setup per school, with its own name, logo and shortcuts</li>
+          <li>Works fully offline with a local database of scanned documents</li>
+          <li>Capture pages from several phones at once over the same Wi-Fi network</li>
+          <li>School data kept separate, so reinstalling never wipes records</li>
+        </ul>
+        <div class="tags"><span>C#</span><span>.NET</span><span>Windows</span><span>Installer tooling</span></div>
+      </div>
+    </article>
+
+    <div class="earlier r3d">
+      <h3>Earlier projects</h3>
+      <div class="earlier-grid">
+        <div><b>ChalakudyMart</b><span>Hyperlocal shopping platform</span></div>
+        <div><b>Enterprise support utilities</b><span>Monitoring and support tools for production systems</span></div>
+        <div><b>This portfolio</b><span>Version 3, rebuilt with 3D scroll depth</span></div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="section">
-<div class="grid">
-<div class="card">
-<h2>Experience</h2>
-<h3>Software Engineer - TCS</h3>
-<p>2021 - Present</p>
-<ul>
-<li>Develop and support enterprise applications.</li>
-<li>Maintain Ericsson ENM EBA & EBS applications.</li>
-<li>Participate in Agile sprint delivery.</li>
-<li>Resolve production issues and performance bottlenecks.</li>
-</ul>
-</div>
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="section skills">
+  <div class="ghost" data-xspeed="0.25" aria-hidden="true">Toolkit · Toolkit · Toolkit</div>
+  <div class="wrap">
+    <div class="section-label r3d"><span>04</span> Skills</div>
+    <h2 class="h2 r3d">The toolkit</h2>
+    <div class="skill-grid">
+      <div class="skill r3d" data-tilt><h3>Enterprise backend</h3><p>Java · Spring Boot · REST APIs · Microservices · Maven · Log4j2 · Infinispan · SQL</p></div>
+      <div class="skill r3d" data-tilt><h3>Web &amp; cloud</h3><p>JavaScript · HTML &amp; CSS · Supabase · PostgreSQL · Cloudflare Workers &amp; R2 · Razorpay · three.js · SEO</p></div>
+      <div class="skill r3d" data-tilt><h3>Mobile &amp; desktop</h3><p>Expo · React Native · TypeScript · C# · .NET</p></div>
+      <div class="skill r3d" data-tilt><h3>Delivery</h3><p>Git · Docker · Linux · Jira · Agile · Production support · Debugging</p></div>
+      <div class="skill r3d" data-tilt><h3>Python</h3><p>Python · OOP · Flask · FastAPI · Pandas · Automation scripts</p></div>
+      <div class="skill r3d" data-tilt><h3>AI-assisted development</h3><p>ChatGPT · Gemini · Amazon Q · prompt-driven coding, review and testing</p></div>
+    </div>
 
-<div class="card">
-<h2>Education</h2>
-<p>🎓 Master of Computer Applications (MCA)</p>
-<p>🎓 Bachelor Degree in Computer Applications</p>
-
-
-<h2 style="margin-top:15px">Professional Strengths</h2>
-
-<ul> <li>Problem Solving</li> 
-<li>Debugging & Troubleshooting</li> 
-<li>Enterprise Application Support</li> 
-<li>Agile Collaboration</li> 
-<li>Continuous Learning</li> 
-<li>Python & AI Enthusiasm</li> </ul>
-</div>
-</div>
+    <div class="learning r3d">
+      <div class="learning-head">
+        <span class="pill">Now learning</span>
+        <h3>Python, for automation and AI</h3>
+      </div>
+      <p>I'm extending my backend skills with Python: regular problem-solving practice, OOP, file and exception handling, and real automation scripts.</p>
+      <ul class="learn-list">
+        <li>Automation &amp; scripting</li>
+        <li>Flask / FastAPI backends</li>
+        <li>Data analysis with Pandas</li>
+        <li>AI &amp; ML fundamentals</li>
+        <li>API development &amp; integration</li>
+        <li>DevOps &amp; cloud automation</li>
+      </ul>
+    </div>
+  </div>
 </section>
 
-<section class="section">
-<div class="card">
-<h2>Featured Projects</h2>
-<ul>
-<li>🛒 ChalakudyMart - Hyperlocal shopping platform.</li>
-<li>🚗 Driving School Management System.</li>
-<li>🌐 Personal Portfolio Website.</li>
-<li>📊 Enterprise Monitoring & Support Utilities.</li>
-</ul>
-</div>
+<!-- ============ CONTACT ============ -->
+<section id="contact" class="section contact">
+  <div class="wrap">
+    <div class="section-label r3d"><span>05</span> Contact</div>
+    <h2 class="contact-title r3d">Let's build<br><em>something useful.</em></h2>
+    <div class="contact-links r3d">
+      <a href="mailto:bestinraju25@gmail.com" class="c-link"><span class="c-k">Email</span><span class="c-v">bestinraju25@gmail.com</span><span class="c-arrow">↗</span></a>
+      <a href="https://www.linkedin.com/in/bestin-raju" target="_blank" rel="noopener" class="c-link"><span class="c-k">LinkedIn</span><span class="c-v">in/bestin-raju</span><span class="c-arrow">↗</span></a>
+      <a href="https://github.com/bestinraju25" target="_blank" rel="noopener" class="c-link"><span class="c-k">GitHub</span><span class="c-v">bestinraju25</span><span class="c-arrow">↗</span></a>
+    </div>
+  </div>
 </section>
 
-<section class="section">
-<div class="grid">
-<div class="card">
-<h2>Achievements</h2>
-<ul>
-<li>Strong debugging expertise.</li>
-<li>Production support experience.</li>
-<li>Enterprise application maintenance.</li>
-<li>Continuous learning mindset.</li>
-</ul>
-</div>
+</main>
 
-<div class="card">
-<h2>Contact</h2>
-<p>📧 bestinraju25@gmail.com</p>
-<p>💻 GitHub: https://github.com/bestinraju25</p>
-<p>🔗 LinkedIn: www.linkedin.com/in/bestin-raju</p>
-</div>
-</div>
-</section>
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>© 2026 Bestin Raju</span>
+    <span>Software Engineer · Kerala, India</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
 
-</div>
-
-<footer>© 2026 Bestin Raju | Software Engineer</footer>
+<script src="main.js"></script>
 </body>
 </html>

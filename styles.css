@@ -516,6 +516,15 @@ em{font-style:italic;color:var(--accent)}
   .hi-text b{font-size:14px}
 }
 
+/* laptop widths: the hero column is narrower, so pull chips in and lift the bubble above the head */
+@media (min-width:1001px) and (max-width:1440px){
+  .stage{--spread:.74}
+  .hi-bubble{left:44%;top:-7%}
+}
+@media (min-width:1001px) and (max-width:1200px){
+  .hi-text small{display:none}
+}
+
 /* ================= REDUCED MOTION ================= */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

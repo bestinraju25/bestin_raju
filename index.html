@@ -14,9 +14,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
+
+<canvas id="wonder" aria-hidden="true"></canvas>
+<div class="spot" aria-hidden="true"></div>
 
 <div class="progress" aria-hidden="true"><span></span></div>
 
@@ -52,17 +55,24 @@
       </div>
     </div>
 
-    <div class="stage-wrap" aria-hidden="true">
+    <div class="stage-wrap">
       <div class="stage" id="stage">
-        <div class="plate plate-back"></div>
-        <div class="plate plate-mid"></div>
-        <div class="mono" id="mono"></div>
-        <span class="chip" style="--x:-46%;--y:-38%;--z:140px">Java</span>
-        <span class="chip" style="--x:38%;--y:-44%;--z:80px">Spring Boot</span>
-        <span class="chip chip-accent" style="--x:44%;--y:30%;--z:170px">Supabase</span>
-        <span class="chip" style="--x:-52%;--y:34%;--z:110px">Python</span>
-        <span class="chip chip-blue" style="--x:-8%;--y:52%;--z:60px">React Native</span>
-        <span class="ring" style="--z:-60px"></span>
+        <div class="floor" aria-hidden="true"></div>
+        <div class="avatar">
+          <div class="av-rig">
+            <img class="av-base" src="assets/bestin-3d-base.webp?v=2" width="394" height="998" alt="3D character of Bestin in a brown three-piece suit, waving hello">
+            <img class="av-hand" src="assets/bestin-3d-hand.webp?v=2" width="394" height="998" alt="" aria-hidden="true">
+          </div>
+          <div class="hi-bubble" aria-hidden="true">
+            <span class="hi-emoji">👋</span>
+            <span class="hi-text"><b>Hi, I'm Bestin!</b><small>Welcome to my little world</small></span>
+          </div>
+        </div>
+        <span class="chip" aria-hidden="true" style="--x:-46%;--y:-8%;--z:150px">Java</span>
+        <span class="chip" aria-hidden="true" style="--x:42%;--y:-16%;--z:90px">Spring Boot</span>
+        <span class="chip chip-accent" aria-hidden="true" style="--x:40%;--y:20%;--z:180px">Supabase</span>
+        <span class="chip" aria-hidden="true" style="--x:-44%;--y:24%;--z:110px">Python</span>
+        <span class="chip chip-blue" aria-hidden="true" style="--x:-30%;--y:44%;--z:70px">React Native</span>
       </div>
     </div>
   </div>
@@ -349,6 +359,6 @@
   </div>
 </footer>
 
-<script src="main.js"></script>
+<script src="main.js?v=4"></script>
 </body>
 </html>

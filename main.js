@@ -34,6 +34,8 @@
   const progressBar = $('.progress span');
   const nav = $('.nav');
   const stage = $('#stage');
+  const stageWrap = $('.stage-wrap');
+  const heroCopy = $('.hero-copy');
   const hero = $('.hero');
   const timeline = $('#timeline');
   const speedEls = $$('[data-speed]').map(el => ({ el, k: +el.dataset.speed, top: 0, h: 0 }));
@@ -93,12 +95,15 @@
       }
       // hero stage: mouse tilt + scroll push-back
       if (stage) {
-        const hp = clamp(y / heroH);
+        // fly-through: as the hero scrolls away the character comes toward you and fades
+        const hp = clamp(y / (heroH * 0.85));
         tx += (mx - tx) * 0.08;
         ty += (my - ty) * 0.08;
-        stage.style.setProperty('--sry', `${(-18 + tx * 22 + hp * 30).toFixed(2)}deg`);
-        stage.style.setProperty('--srx', `${(8 - ty * 14 + hp * 28).toFixed(2)}deg`);
-        stage.style.setProperty('--sz', `${(-hp * 260).toFixed(1)}px`);
+        stage.style.setProperty('--sry', `${(tx * 14).toFixed(2)}deg`);
+        stage.style.setProperty('--srx', `${(-ty * 9 + hp * 8).toFixed(2)}deg`);
+        stage.style.setProperty('--sz', `${(hp * 240).toFixed(1)}px`);
+        if (stageWrap) stageWrap.style.opacity = (1 - smooth(clamp(hp * 1.25))).toFixed(3);
+        if (heroCopy) heroCopy.style.opacity = (1 - smooth(clamp(hp * 1.4))).toFixed(3);
         if (Math.abs(mx - tx) > 0.001 || Math.abs(my - ty) > 0.001) requestScroll();
       }
     }
@@ -181,6 +186,126 @@
       }
     }, { rootMargin: '-45% 0px -50% 0px' });
     $$('main section[id]').forEach(s => so.observe(s));
+  }
+
+  /* ================= WONDERLAND DEPTH FIELD =================
+     A fixed canvas behind the page: soft colour orbs far away, sparkles,
+     rings and confetti closer. Each shape has a depth z (0..1); nearer shapes
+     move more with scroll and the mouse, which is what makes the page feel deep.
+     The field wraps vertically, so it never runs out however long the page is. */
+  const cv = $('#wonder');
+  if (cv && cv.getContext) {
+    const ctx = cv.getContext('2d');
+    const COLORS = ['#e4572e', '#2b59c3', '#e9b44c', '#3bb39a', '#8e6cdf'];
+    const DPR = Math.min(devicePixelRatio || 1, 1.5);
+    let W = 0, H = 0, parts = [], sprites = {};
+    let wmx = 0, wmy = 0, wtx = 0, wty = 0, spotX = -999, spotY = -999, sx = -999, sy = -999;
+    const spot = $('.spot');
+
+    const orbSprite = col => {
+      if (sprites[col]) return sprites[col];
+      const c = document.createElement('canvas'); c.width = c.height = 256;
+      const g = c.getContext('2d'), gr = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+      gr.addColorStop(0, col + '55'); gr.addColorStop(0.45, col + '22'); gr.addColorStop(1, col + '00');
+      g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+      return (sprites[col] = c);
+    };
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const pick = arr => arr[(Math.random() * arr.length) | 0];
+
+    function build() {
+      W = innerWidth; H = innerHeight;
+      cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+      cv.style.width = W + 'px'; cv.style.height = H + 'px';
+      const small = W < 720;
+      const n = Math.round(clamp((W * H) / (small ? 26000 : 19000), 24, 90));
+      parts = [];
+      for (let i = 0; i < (small ? 4 : 7); i++) {
+        parts.push({ t: 'orb', x: rnd(0, W), y: rnd(0, H * 2), z: rnd(0.08, 0.3), r: rnd(160, small ? 220 : 340),
+          c: pick(COLORS), ph: rnd(0, 6.3), sp: rnd(0.05, 0.12), amp: rnd(20, 60) });
+      }
+      const kinds = ['dot', 'dot', 'ring', 'plus', 'square', 'star', 'star', 'tri'];
+      for (let i = 0; i < n; i++) {
+        const z = rnd(0.25, 1);
+        parts.push({ t: pick(kinds), x: rnd(0, W), y: rnd(0, H * 2), z, s: rnd(3, 9) * (0.55 + z * 0.7),
+          c: pick(COLORS), a: rnd(0.25, 0.6) * (0.5 + z * 0.5), ph: rnd(0, 6.3), sp: rnd(0.2, 0.6),
+          amp: rnd(6, 22), rot: rnd(0, 6.3), vr: rnd(-0.6, 0.6) });
+      }
+    }
+
+    function shape(p, x, y, alpha, t) {
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = ctx.strokeStyle = p.c;
+      const s = p.s, r = p.rot + t * p.vr;
+      switch (p.t) {
+        case 'dot': ctx.beginPath(); ctx.arc(x, y, s * 0.55, 0, 6.283); ctx.fill(); break;
+        case 'ring': ctx.lineWidth = 1.6; ctx.beginPath(); ctx.arc(x, y, s, 0, 6.283); ctx.stroke(); break;
+        case 'plus':
+          ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.lineWidth = 2; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(-s, 0); ctx.lineTo(s, 0); ctx.moveTo(0, -s); ctx.lineTo(0, s); ctx.stroke(); ctx.restore(); break;
+        case 'square':
+          ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.fillRect(-s * 0.6, -s * 0.6, s * 1.2, s * 1.2); ctx.restore(); break;
+        case 'tri':
+          ctx.save(); ctx.translate(x, y); ctx.rotate(r); ctx.beginPath();
+          ctx.moveTo(0, -s); ctx.lineTo(s * 0.87, s * 0.5); ctx.lineTo(-s * 0.87, s * 0.5); ctx.closePath(); ctx.fill(); ctx.restore(); break;
+        case 'star': { // four-point sparkle that twinkles
+          const k = 0.6 + 0.4 * Math.sin(t * 2.2 + p.ph);
+          ctx.globalAlpha = alpha * k;
+          ctx.save(); ctx.translate(x, y); ctx.rotate(r * 0.3); const L = s * 1.3 * (0.8 + 0.2 * k), w = s * 0.28;
+          ctx.beginPath(); ctx.moveTo(0, -L); ctx.quadraticCurveTo(w, -w, L, 0); ctx.quadraticCurveTo(w, w, 0, L);
+          ctx.quadraticCurveTo(-w, w, -L, 0); ctx.quadraticCurveTo(-w, -w, 0, -L); ctx.fill(); ctx.restore(); break;
+        }
+      }
+    }
+
+    function draw(now) {
+      const t = now / 1000, scr = scrollY;
+      wtx += (wmx - wtx) * 0.06; wty += (wmy - wty) * 0.06;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.clearRect(0, 0, W, H);
+      const span = H * 2, margin = 200;
+      for (const p of parts) {
+        const drift = reduce ? 0 : Math.sin(t * p.sp + p.ph) * p.amp;
+        const depthScroll = scr * (0.15 + p.z * 0.75);
+        let y = ((p.y - depthScroll + drift * 0.6) % span + span) % span - margin;
+        if (y > H + margin) continue;
+        const x = p.x + drift - wtx * 70 * p.z;
+        y -= wty * 50 * p.z;
+        if (p.t === 'orb') {
+          ctx.globalAlpha = 1;
+          const d = p.r * 2;
+          ctx.drawImage(orbSprite(p.c), x - p.r, y - p.r, d, d);
+        } else {
+          shape(p, x, y, p.a, reduce ? 0 : t);
+        }
+      }
+      ctx.globalAlpha = 1;
+      if (spot && spotX > -999) {
+        sx += (spotX - sx) * 0.12; sy += (spotY - sy) * 0.12;
+        spot.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`;
+      }
+      if (!reduce && !document.hidden) requestAnimationFrame(draw); else running = false;
+    }
+    let running = false;
+    const start = () => { if (!running) { running = true; requestAnimationFrame(draw); } };
+
+    build();
+    addEventListener('resize', () => { build(); if (reduce) requestAnimationFrame(draw); });
+    if (reduce) {
+      requestAnimationFrame(draw);
+      addEventListener('scroll', () => requestAnimationFrame(draw), { passive: true });
+    } else {
+      start();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
+    }
+    if (finePointer) {
+      addEventListener('pointermove', e => {
+        wmx = e.clientX / innerWidth - 0.5; wmy = e.clientY / innerHeight - 0.5;
+        if (spotX === -999) { sx = e.clientX; sy = e.clientY; }
+        spotX = e.clientX; spotY = e.clientY;
+        if (spot) spot.classList.add('on');
+      }, { passive: true });
+    }
   }
 
   measure();
